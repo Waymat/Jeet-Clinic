@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./Prescription.css"; // custom CSS for A4 layout
 import logo from "../Images/JeetClinic.png";
 import map from "../Images/map.png";
+import googleMap from "../Images/Googlemap.png";
 import { db, auth } from "./firebase";
 import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
 
@@ -113,14 +114,14 @@ export default function Prescription() {
   };
 
   const handleNewPrescription = () => {
-  setPrefix("Mr.");
-  setName("");
-  setAge("");
-  setBloodGroup("");
-  setDate(new Date().toISOString().slice(0, 10));
-  setTests("");
-  setNotes("");
-};
+    setPrefix("Mr.");
+    setName("");
+    setAge("");
+    setBloodGroup("");
+    setDate(new Date().toISOString().slice(0, 10));
+    setTests("");
+    setNotes("");
+  };
 
 
   return (
@@ -237,7 +238,7 @@ export default function Prescription() {
                   type="text"
                   className="form-control form-control-sm border-0 border-bottom"
                   placeholder={field.placeholder}
-                  style={{ maxWidth: "120px", color:"black" }}
+                  style={{ maxWidth: "120px", color: "black" }}
                 />
               </div>
             ))}
@@ -251,7 +252,7 @@ export default function Prescription() {
               placeholder="Write advised tests here…"
               value={tests}
               onChange={(e) => setTests(e.target.value)}
-              style={{color: "black"}}
+              style={{ color: "black" }}
             />
           </div>
 
@@ -260,69 +261,69 @@ export default function Prescription() {
             {/* Prescription / Notes textarea */}
             <div className="textarea-container textarea-wrapper" style={{ position: 'relative', width: '100%' }}>
               <textarea
-  ref={notesRef}
-  name="notes"
-  className="form-control"
-  rows={20}
-  value={notes.startsWith("Rx\n") ? notes : "Rx\n" + notes}
-  onChange={(e) => {
-    let val = e.target.value;
-    // Always enforce Rx at the start
-    if (!val.startsWith("Rx\n")) {
-      val = "Rx\n" + val.replace(/^Rx\s*/, "");
-    }
-    handleNotesChange({ target: { value: val } });
-  }}
-  style={{ height: "100%", color: "black" }}
-/>
+                ref={notesRef}
+                name="notes"
+                className="form-control"
+                rows={20}
+                value={notes.startsWith("Rx\n") ? notes : "Rx\n" + notes}
+                onChange={(e) => {
+                  let val = e.target.value;
+                  // Always enforce Rx at the start
+                  if (!val.startsWith("Rx\n")) {
+                    val = "Rx\n" + val.replace(/^Rx\s*/, "");
+                  }
+                  handleNotesChange({ target: { value: val } });
+                }}
+                style={{ height: "100%", color: "black" }}
+              />
 
               {/* Suggestions dropdown will go here */}
             </div>
 
             {/* Suggestions */}
             {suggestions.length === 1 ? (
-  <div
-    className="border bg-white p-2"
-    style={{
-      width:"200px",
-      position: 'absolute',
-      left: '70%',
-      right: '30%',
-      top: '90%',
-      zIndex: 1000,
-      cursor: "pointer"
-    }}
-    onClick={() => {
-      insertAtCursor(suggestions[0]);
-      setSuggestions([]);
-    }}
-  >
-    {suggestions[0]}
-  </div>
-) : suggestions.length > 1 && (
-  <select
-    className="form-select"
-    size={Math.min(5, suggestions.length)}
-    style={{
-      width:"200px",
-      position: 'absolute',
-      left: '70%',
-      right: '30%',
-      top: '90%',
-      zIndex: 1000
-    }}
-    onChange={e => {
-      insertAtCursor(e.target.value);
-      setSuggestions([]);
-    }}
-  >
-    {suggestions.map((s, i) => (
-      <option key={i} value={s}>
-        {s}
-      </option>
-    ))}
-  </select>
-)}
+              <div
+                className="border bg-white p-2"
+                style={{
+                  width: "200px",
+                  position: 'absolute',
+                  left: '70%',
+                  right: '30%',
+                  top: '90%',
+                  zIndex: 1000,
+                  cursor: "pointer"
+                }}
+                onClick={() => {
+                  insertAtCursor(suggestions[0]);
+                  setSuggestions([]);
+                }}
+              >
+                {suggestions[0]}
+              </div>
+            ) : suggestions.length > 1 && (
+              <select
+                className="form-select"
+                size={Math.min(5, suggestions.length)}
+                style={{
+                  width: "200px",
+                  position: 'absolute',
+                  left: '70%',
+                  right: '30%',
+                  top: '90%',
+                  zIndex: 1000
+                }}
+                onChange={e => {
+                  insertAtCursor(e.target.value);
+                  setSuggestions([]);
+                }}
+              >
+                {suggestions.map((s, i) => (
+                  <option key={i} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            )}
 
 
 
@@ -330,84 +331,134 @@ export default function Prescription() {
         </div>
 
         {/* Footer */}
+
+        {/* Footer */}
         <div className="text-center border-top footer-section">
-          <span className="badge bg-danger mb-3 fs-4">24x7 Open Emergency</span>
-          <div className="row text-center text-danger align-items-center gap-4 ">
+          <span className="badge bg-danger mb-2 fs-5">
+            24x7 Open Emergency
+          </span>
+
+          <div className="row text-center text-danger align-items-center g-2">
+
             {/* First Clinic */}
-            <div className="col-4 text-center fw-bold text-start">
+            <div className="col-3 text-center fw-bold">
               <h6 className="fw-bold">First Clinic :-</h6>
               <p className="mb-1">474 Dabua Tyagi Market</p>
               <p className="mb-1">NIT Faridabad - 121001</p>
-              <br/>
+
+              <br />
+
               <p className="mb-1">Clinic Timing</p>
-              <p className="mb-1" style={{ whiteSpace: "nowrap" }}>
+              <p className="mb-1" style={{ fontSize: "14px" }}>
                 Morning 10:30 to 2.00 P.m.
               </p>
-              <p className="mb-1" style={{ whiteSpace: "nowrap" }}>
+              <p className="mb-1" style={{ fontSize: "14px" }}>
                 Evening 6.00 P.m. to 10.00 P.m.
               </p>
             </div>
 
+            {/* Google Maps Image and Link */}
+            <div className="col-2 d-flex flex-column align-items-center justify-content-center">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Jeet+Clinic+Faridabad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={googleMap}
+                  alt="Google Maps"
+                  style={{
+                    width: "100%",
+                    maxWidth: "100px",
+                    height: "auto",
+                    objectFit: "contain",
+                  }}
+                />
+              </a>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Jeet+Clinic+Faridabad"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontSize: "11px",
+                  color: "blue",
+                  textDecoration: "underline",
+                  marginTop: "4px",
+                }}
+              >
+                Google Map Link
+              </a>
+            </div>
+
             {/* Second Clinic */}
-            <div className="col-4 text-center fw-bold text-start">
+            <div className="col-4 text-center fw-bold">
               <h6 className="fw-bold">Second Clinic :-</h6>
               <p className="mb-1">719 New Janta Colony</p>
               <p className="mb-1">NIT Faridabad - 121001</p>
-              <br/>
+
+              <br />
+
               <p className="mb-1">Clinic Timing</p>
-              <p className="mb-1" style={{ whiteSpace: "nowrap" }}>
+              <p className="mb-1" style={{ fontSize: "14px" }}>
                 Morning 08:30 to 10.30 A.m.
               </p>
-              <p className="mb-1" style={{ whiteSpace: "nowrap" }}>
+              <p className="mb-1" style={{ fontSize: "14px" }}>
                 Evening 4.00 P.m. to 6.00 P.m.
               </p>
             </div>
 
-            {/* Map Image */}
+            {/* Existing Clinic Map */}
             <div className="col-3 d-flex justify-content-center">
               <img
                 src={map}
                 alt="Clinic Location Map"
-                style={{ maxHeight: "300px", objectFit: "contain" }}
+                style={{
+                  maxHeight: "180px",
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                }}
               />
             </div>
+
           </div>
         </div>
+
       </div>
 
       {/* Buttons */}
 
       {isMobile ? (
-  <>
-    {/* On Mobile → Two Buttons */}
-    <button
-      className="btn btn-primary my-3 d-print-none"
-      onClick={handleSave}
-    >
-      Save Prescription
-    </button>
+        <>
+          {/* On Mobile → Two Buttons */}
+          <button
+            className="btn btn-primary my-3 d-print-none"
+            onClick={handleSave}
+          >
+            Save Prescription
+          </button>
 
-    <button
-      className="btn btn-danger my-3 d-print-none"
-      onClick={handlePrint}
-    >
-      Print Prescription
-    </button>
-  </>
-) : (
-  /* On Desktop → Single Button (Save + Print) */
-  <button
-    className="btn btn-danger my-3 d-print-none"
-    onClick={() => {
-      handleSave();
-      setTimeout(() => {
-        handlePrint();
-    }); // delay so alert doesn't block print
-    }}
-  >
-    Save & Print Prescription
-  </button>
-)}
+          <button
+            className="btn btn-danger my-3 d-print-none"
+            onClick={handlePrint}
+          >
+            Print Prescription
+          </button>
+        </>
+      ) : (
+        /* On Desktop → Single Button (Save + Print) */
+        <button
+          className="btn btn-danger my-3 d-print-none"
+          onClick={() => {
+            handleSave();
+            setTimeout(() => {
+              handlePrint();
+            }); // delay so alert doesn't block print
+          }}
+        >
+          Save & Print Prescription
+        </button>
+      )}
 
       {/* <button
         className="btn btn-danger my-3 d-print-none"
